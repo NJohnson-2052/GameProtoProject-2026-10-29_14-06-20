@@ -9,7 +9,8 @@ public class Weapon : MonoBehaviour
     private float nextFireTime = 0f;
 
     void Update()
-    {
+    {   
+        if (Time.timeScale == 0f) return;
         if (Input.GetButtonDown("Fire1") && Time.time >= nextFireTime)
         {
             Shoot();

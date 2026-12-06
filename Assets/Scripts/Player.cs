@@ -35,6 +35,7 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;
         float h = Input.GetAxisRaw("Horizontal");
         transform.position += new Vector3(h, 0, 0) * moveSpeed * Time.deltaTime;
 

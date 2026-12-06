@@ -6,6 +6,7 @@ public class Enemy : MonoBehaviour
     public int health = 3;
     public int weakness = 1;
     public float deathDuration = 0.4f;
+    public bool isBoss = false;   // killing this ends the game
     [Header("Drops")]
     public GameObject dropPrefab;
     public int dropCount = 1;
@@ -109,6 +110,11 @@ public class Enemy : MonoBehaviour
             sr.color = c;
 
             yield return null;
+        }
+
+        if (isBoss && GameManager.Instance != null)
+        {
+            GameManager.Instance.Win();
         }
 
         Destroy(gameObject);
